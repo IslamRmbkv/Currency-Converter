@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="images.svg" />
+  <title>Currency Converter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="logo">ISA-CONVERTER</a>
+
+      <nav class="nav-desktop" aria-label="Main navigation">
+        <a href="#converter" class="nav-link">Converter</a>
+        <button type="button" id="conversion-history" class="nav-btn" aria-expanded="false" aria-controls="history-panel">
+          History
+        </button>
+        <button type="button" id="theme-toggle" class="nav-btn">Dark theme</button>
+      </nav>
+
+      <button type="button" id="hamburger" class="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="mobile-menu" aria-hidden="true">
+      <a href="#converter" class="menu-item">Converter</a>
+      <button type="button" id="mobile-history" class="menu-item">History</button>
+      <button type="button" id="mobile-theme" class="menu-item">Dark theme</button>
+    </div>
+
+    <aside id="history-panel" class="history-panel" aria-hidden="true" aria-label="Conversion history">
+      <div class="history-header">
+        <h3>History</h3>
+        <button type="button" id="clear-history" class="clear-btn">Clear</button>
+      </div>
+      <p id="history-empty" class="history-empty">No conversions yet</p>
+      <ul id="history-list" class="history-list"></ul>
+    </aside>
+  </header>
+
+  <main class="main" id="converter">
+    <section class="converter-card">
+      <h1 class="title">Currency Converter</h1>
+      <p class="rate-info">Rate: <span id="currentRate">—</span></p>
+
+      <div class="form-group">
+        <label for="amount">Amount</label>
+        <input type="number" id="amount" value="100" min="0.01" step="any" placeholder="0.00" />
+      </div>
+
+      <div class="form-group">
+        <label for="fromCurrency">From</label>
+        <select id="fromCurrency">
+          <option value="USD" selected>USD — US Dollar</option>
+          <option value="EUR">EUR — Euro</option>
+          <option value="GBP">GBP — British Pound</option>
+          <option value="JPY">JPY — Japanese Yen</option>
+          <option value="CHF">CHF — Swiss Franc</option>
+          <option value="CAD">CAD — Canadian Dollar</option>
+          <option value="AUD">AUD — Australian Dollar</option>
+          <option value="CNY">CNY — Chinese Yuan</option>
+          <option value="RUB">RUB — Russian Ruble</option>
+          <option value="KZT">KZT — Kazakhstani Tenge</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="toCurrency">To</label>
+        <select id="toCurrency">
+          <option value="EUR" selected>EUR — Euro</option>
+          <option value="USD">USD — US Dollar</option>
+          <option value="GBP">GBP — British Pound</option>
+          <option value="JPY">JPY — Japanese Yen</option>
+          <option value="CHF">CHF — Swiss Franc</option>
+          <option value="CAD">CAD — Canadian Dollar</option>
+          <option value="AUD">AUD — Australian Dollar</option>
+          <option value="CNY">CNY — Chinese Yuan</option>
+          <option value="RUB">RUB — Russian Ruble</option>
+          <option value="KZT">KZT — Kazakhstani Tenge</option>
+        </select>
+      </div>
+
+      <div class="result-box" aria-live="polite">
+        <span id="convertedAmount">0.00</span>
+      </div>
+
+      <button type="button" id="convert" class="convert-btn">Convert</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
